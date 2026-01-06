@@ -39,33 +39,33 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_06_154454) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
-  create_table "chats", force: :cascade do |t|
+  create_table "llm_chats", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.integer "model_id"
+    t.integer "llm_model_id"
     t.datetime "updated_at", null: false
-    t.index ["model_id"], name: "index_chats_on_model_id"
+    t.index ["llm_model_id"], name: "index_llm_chats_on_llm_model_id"
   end
 
-  create_table "messages", force: :cascade do |t|
+  create_table "llm_messages", force: :cascade do |t|
     t.integer "cache_creation_tokens"
     t.integer "cached_tokens"
-    t.integer "chat_id", null: false
     t.text "content"
     t.json "content_raw"
     t.datetime "created_at", null: false
     t.integer "input_tokens"
-    t.integer "model_id"
+    t.integer "llm_chat_id", null: false
+    t.integer "llm_model_id"
+    t.integer "llm_tool_call_id"
     t.integer "output_tokens"
     t.string "role", null: false
-    t.integer "tool_call_id"
     t.datetime "updated_at", null: false
-    t.index ["chat_id"], name: "index_messages_on_chat_id"
-    t.index ["model_id"], name: "index_messages_on_model_id"
-    t.index ["role"], name: "index_messages_on_role"
-    t.index ["tool_call_id"], name: "index_messages_on_tool_call_id"
+    t.index ["llm_chat_id"], name: "index_llm_messages_on_llm_chat_id"
+    t.index ["llm_model_id"], name: "index_llm_messages_on_llm_model_id"
+    t.index ["llm_tool_call_id"], name: "index_llm_messages_on_llm_tool_call_id"
+    t.index ["role"], name: "index_llm_messages_on_role"
   end
 
-  create_table "models", force: :cascade do |t|
+  create_table "llm_models", force: :cascade do |t|
     t.json "capabilities", default: []
     t.integer "context_window"
     t.datetime "created_at", null: false
@@ -80,28 +80,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_06_154454) do
     t.json "pricing", default: {}
     t.string "provider", null: false
     t.datetime "updated_at", null: false
-    t.index ["family"], name: "index_models_on_family"
-    t.index ["provider", "model_id"], name: "index_models_on_provider_and_model_id", unique: true
-    t.index ["provider"], name: "index_models_on_provider"
+    t.index ["family"], name: "index_llm_models_on_family"
+    t.index ["provider", "model_id"], name: "index_llm_models_on_provider_and_model_id", unique: true
+    t.index ["provider"], name: "index_llm_models_on_provider"
   end
 
-  create_table "tool_calls", force: :cascade do |t|
+  create_table "llm_tool_calls", force: :cascade do |t|
     t.json "arguments", default: {}
     t.datetime "created_at", null: false
-    t.integer "message_id", null: false
+    t.integer "llm_message_id", null: false
     t.string "name", null: false
     t.string "tool_call_id", null: false
     t.datetime "updated_at", null: false
-    t.index ["message_id"], name: "index_tool_calls_on_message_id"
-    t.index ["name"], name: "index_tool_calls_on_name"
-    t.index ["tool_call_id"], name: "index_tool_calls_on_tool_call_id", unique: true
+    t.index ["llm_message_id"], name: "index_llm_tool_calls_on_llm_message_id"
+    t.index ["name"], name: "index_llm_tool_calls_on_name"
+    t.index ["tool_call_id"], name: "index_llm_tool_calls_on_tool_call_id", unique: true
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "chats", "models"
-  add_foreign_key "messages", "chats"
-  add_foreign_key "messages", "models"
-  add_foreign_key "messages", "tool_calls"
-  add_foreign_key "tool_calls", "messages"
+  add_foreign_key "llm_chats", "llm_models"
+  add_foreign_key "llm_messages", "llm_chats"
+  add_foreign_key "llm_messages", "llm_models"
+  add_foreign_key "llm_messages", "llm_tool_calls"
+  add_foreign_key "llm_tool_calls", "llm_messages"
 end

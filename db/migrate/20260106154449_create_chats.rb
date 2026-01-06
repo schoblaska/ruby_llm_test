@@ -1,6 +1,6 @@
 class CreateChats < ActiveRecord::Migration[8.1]
   def change
-    create_table :chats do |t|
+    create_table :llm_chats do |t|
       t.timestamps
     end
   end

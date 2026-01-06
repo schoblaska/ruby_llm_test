@@ -1,6 +1,6 @@
 class CreateMessages < ActiveRecord::Migration[8.1]
   def change
-    create_table :messages do |t|
+    create_table :llm_messages do |t|
       t.string :role, null: false
       t.text :content
       t.json :content_raw
@@ -11,6 +11,6 @@ class CreateMessages < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :messages, :role
+    add_index :llm_messages, :role
   end
 end

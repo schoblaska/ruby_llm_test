@@ -1,6 +1,6 @@
 class CreateToolCalls < ActiveRecord::Migration[8.1]
   def change
-    create_table :tool_calls do |t|
+    create_table :llm_tool_calls do |t|
       t.string :tool_call_id, null: false
       t.string :name, null: false
 
@@ -9,7 +9,7 @@ class CreateToolCalls < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :tool_calls, :tool_call_id, unique: true
-    add_index :tool_calls, :name
+    add_index :llm_tool_calls, :tool_call_id, unique: true
+    add_index :llm_tool_calls, :name
   end
 end

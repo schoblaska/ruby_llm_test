@@ -1,6 +1,6 @@
 class CreateModels < ActiveRecord::Migration[8.1]
   def change
-    create_table :models do |t|
+    create_table :llm_models do |t|
       t.string :model_id, null: false
       t.string :name, null: false
       t.string :provider, null: false
@@ -20,13 +20,12 @@ class CreateModels < ActiveRecord::Migration[8.1]
       t.index [:provider, :model_id], unique: true
       t.index :provider
       t.index :family
-
     end
 
     # Load models from JSON
     say_with_time "Loading models from models.json" do
       RubyLLM.models.load_from_json!
-      Model.save_to_database
+      Llm::Model.save_to_database
     end
   end
 end
